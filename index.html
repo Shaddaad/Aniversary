@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary My Babyyy ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(-45deg,#ff6b81,#ff4d6d,#ff758f,#ff99ac);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Counter */
+
+#counter{
+    position:fixed;
+    top:20px;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    z-index:100;
+    text-shadow:0 2px 6px rgba(0,0,0,.4);
+}
+
+/* Floating Hearts */
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    bottom:-40px;
+    color:white;
+    animation:float linear infinite;
+    opacity:.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) scale(.5);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) scale(1.5);
+opacity:0;
+}
+}
+
+/* Intro */
+
+#intro{
+    text-align:center;
+    color:white;
+}
+
+.bigHeart{
+    font-size:140px;
+    animation:pulse 1s infinite;
+    cursor:pointer;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.15);}
+100%{transform:scale(1);}
+}
+
+#intro h2{
+    margin-top:20px;
+}
+
+/* Card */
+
+#card{
+    display:none;
+    text-align:center;
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    width:90%;
+    max-width:700px;
+    max-height:85vh;
+    overflow-y:auto;
+    animation:appear 1.2s;
+    box-shadow:0 20px 40px rgba(0,0,0,.3);
+}
+
+@keyframes appear{
+from{
+opacity:0;
+transform:scale(.3) rotateY(90deg);
+}
+to{
+opacity:1;
+transform:scale(1) rotateY(0);
+}
+}
+
+#photo{
+    width:230px;
+    height:230px;
+    border-radius:20px;
+    object-fit:cover;
+    border:6px solid #ff4d6d;
+}
+
+h1{
+    color:#ff2e63;
+    margin:15px 0;
+}
+
+#message{
+    color:#555;
+    line-height:1.7;
+    font-size:17px;
+    white-space:pre-wrap;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2 id="counter"></h2>
+
+<div class="hearts"></div>
+
+<div id="intro">
+    <div class="bigHeart" onclick="openLove()">❤️</div>
+    <h2>Click My Heart to see insidee 😌</h2>
+</div>
+
+<div id="card">
+
+<img src="shadd.jpeg" id="photo" alt="Our Photo">
+
+<h1>Happy Anniversary My Sanaabbi ❤️</h1>
+
+<p id="message"></p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script>
+
+// ================= Counter =================
+
+const start = new Date("2024-07-08T22:30:00");
+
+function updateCounter(){
+
+    const now = new Date();
+
+    let diff = now - start;
+
+    const days = Math.floor(diff/(1000*60*60*24));
+
+    diff %= (1000*60*60*24);
+
+    const hours = Math.floor(diff/(1000*60*60));
+
+    diff %= (1000*60*60);
+
+    const mins = Math.floor(diff/(1000*60));
+
+    diff %= (1000*60);
+
+    const secs = Math.floor(diff/1000);
+
+    document.getElementById("counter").innerHTML =
+    `❤️ We've been together for <br>
+    <b>${days}</b> Days
+    <b>${hours}</b> Hours
+    <b>${mins}</b> Minutes
+    <b>${secs}</b> Seconds`;
+
+}
+
+updateCounter();
+setInterval(updateCounter,1000);
+
+
+// ================= Love Letter =================
+
+const text = `Babyyyyyyy……ik today's our official 2nd anniversary and don't ever think I have forgotten it…..even though this is not the day we—or to be more precise, I—started loving you. To be exact, it's been nearly 5 years and still I get excited every time I see you.
+
+I wanted to come and give you a surprise visit today tbh…but I couldn't….
+
+Ik we have our differences and I have hurt you a lot….but I have always tried to become better for you, to make you happyyy, to make you smileee, to make you feel valued, to make you feel safe, to understand you, to give you a shoulder to cry on, to listen to everything you want to say, to flirt with you and the list just keeps going.
+
+The relationship we have has gone so deep, far beyond what we ever imagined, that we're willing to do anything for each other, and even a single day without you feels impossible.
+
+I just loveee you so muchhhh anddddddd I'm obsesssseddd with you my babbyyyyy 😚😚🩷🩷💋💋
+
+Happpppppppyy 2nd Anniversary to us babee 🥹🥹❤️
+
+No matter where life takes us,
+you'll always be my favorite place.
+
+❤️`;
+
+let i = 0;
+
+function type(){
+
+    if(i < text.length){
+
+        document.getElementById("message").innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(type,30);
+
+    }
+
+}
+
+
+// ================= Open Card =================
+
+function openLove(){
+
+    confetti({
+        particleCount:250,
+        spread:120,
+        origin:{y:0.6}
+    });
+
+    document.getElementById("intro").style.display="none";
+
+    setTimeout(()=>{
+
+        document.getElementById("card").style.display="block";
+
+        type();
+
+    },600);
+
+}
+
+
+// ================= Floating Hearts =================
+
+const container = document.querySelector(".hearts");
+
+setInterval(()=>{
+
+    const h = document.createElement("div");
+
+    h.className = "heart";
+
+    h.innerHTML = "❤";
+
+    h.style.left = Math.random()*100 + "vw";
+
+    h.style.fontSize = (15 + Math.random()*35) + "px";
+
+    h.style.animationDuration = (4 + Math.random()*5) + "s";
+
+    container.appendChild(h);
+
+    setTimeout(()=>{
+
+        h.remove();
+
+    },9000);
+
+},250);
+
+</script>
+
+</body>
+</html>
